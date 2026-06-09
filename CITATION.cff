@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "NARW DCLDE 2013 benchmark evaluation pipeline"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - name: "Anonymous"
+repository-code: "https://github.com/Sinay-SAS/narw-dclde2013-benchmark"
+license: MIT
+version: 0.1.0

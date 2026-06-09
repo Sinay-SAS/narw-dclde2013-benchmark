@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "narw-dclde2013-benchmark"
+version = "0.1.0"
+description = "Reproducible NARW benchmark evaluation for DCLDE 2013 (overlap scoring, PR/ROC curves)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Anonymous", email = "anonymous@review.com" }]
+keywords = [
+    "bioacoustics",
+    "north-atlantic-right-whale",
+    "DCLDE",
+    "passive-acoustic-monitoring",
+    "evaluation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "scipy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/Sinay-SAS/narw-dclde2013-benchmark"
+Repository = "https://github.com/Sinay-SAS/narw-dclde2013-benchmark"
+Issues = "https://github.com/Sinay-SAS/narw-dclde2013-benchmark/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+narw-eval = "narw_benchmark.cli.eval:main"
+narw-plot = "narw_benchmark.cli.plot:main"
+narw-wilcoxon = "narw_benchmark.cli.wilcoxon:main"
+narw-verify-units = "narw_benchmark.cli.verify_units:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+narw_benchmark = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
